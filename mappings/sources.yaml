@@ -1,0 +1,222 @@
+# Registry of regulatory and guidance sources used by the Kithfold mapping aid.
+#
+# This is a MAPPING AID, NOT LEGAL ADVICE. Nothing here is a determination that
+# any law applies to any product. See mappings/README.md.
+#
+# Rules for this file:
+#   * Only facts the maintainers are confident of. Where an effective date is
+#     uncertain, `effective_date` is null and the summary says so.
+#   * Every `url` is the primary or official publication, never a summary site.
+#   * Provision numbers (standard, article, section) appear in a summary only
+#     when they were read in the official text. A wrong citation is worse than
+#     a missing one, so an uncited concept is described by name instead.
+#   * `version` is the version of OUR interpretation, not of the law. Bump it
+#     whenever the summary changes in a way that could change a mapping.
+#   * Ids are curated slugs (regsrc_<jurisdiction>_<short_name>) so mappings,
+#     docs, and seeds can refer to them by name.
+
+published_at: 2026-08-30T00:00:00Z
+
+sources:
+  - id: regsrc_uk_aadc
+    name: "UK Age Appropriate Design Code (ICO Children's code)"
+    jurisdiction: UK
+    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/
+    effective_date: "2021-09-02"
+    version: "2026.08.2"
+    summary: >-
+      Statutory code of practice issued by the Information Commissioner's
+      Office under section 123 of the Data Protection Act 2018. It sets fifteen
+      numbered standards for information society services likely to be accessed
+      by children under 18 in the UK. The standards Kithfold maps are 1 (Best
+      interests of the child), 5 (Detrimental use of data), 7 (Default
+      settings), 8 (Data minimisation), 13 (Nudge techniques), and 14
+      (Connected toys and devices); the remaining standards are 2 (Data
+      protection impact assessments), 3 (Age appropriate application), 4
+      (Transparency), 6 (Policies and community standards), 9 (Data sharing),
+      10 (Geolocation), 11 (Parental controls), 12 (Profiling), and 15 (Online
+      tools). The code came into force on 2 September 2020 with a twelve month
+      transition period, so conformance has been expected since 2 September
+      2021, the date recorded here. Breaching the code is not itself an
+      offence, but the ICO takes it into account when enforcing UK GDPR, and
+      every standard is a data protection standard: it bites on what a service
+      does with a child's personal data, not on everything a service says to a
+      child.
+
+  - id: regsrc_uk_osa_2023
+    name: "UK Online Safety Act 2023 (child safety duties)"
+    jurisdiction: UK
+    url: https://www.legislation.gov.uk/ukpga/2023/50
+    effective_date: "2023-10-26"
+    version: "2026.08.2"
+    summary: >-
+      Primary legislation placing duties of care on user-to-user services and
+      search services, enforced by Ofcom. For user-to-user services likely to
+      be accessed by children, section 11 sets the children's risk assessment
+      duties and section 12 the safety duties protecting children; section 60
+      defines content that is harmful to children, section 61 primary priority
+      content (which includes content encouraging, promoting, or providing
+      instructions for suicide, self-harm, and eating disorders, and
+      pornographic content) and section 62 priority content (which includes
+      bullying, abusive, hateful, and violent content). Section 22 pulls the
+      other way: providers must have particular regard to the importance of
+      protecting users' right to freedom of expression within the law when
+      deciding on and implementing safety measures, and to privacy. Search
+      services carry parallel duties under different sections, which Kithfold has
+      not read and does not cite. Duties are switched on in phases through
+      Ofcom codes of practice; the date recorded here is Royal Assent. Whether
+      a one to one chatbot is a user-to-user service at all depends on the
+      service design and must be confirmed by counsel.
+
+  - id: regsrc_eu_ai_act
+    name: "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)"
+    jurisdiction: EU
+    url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    effective_date: "2024-08-01"
+    version: "2026.08.2"
+    summary: >-
+      Horizontal regulation of AI systems placed on the EU market. Article
+      5(1)(a) prohibits an AI system that deploys subliminal techniques beyond
+      a person's consciousness, or purposefully manipulative or deceptive
+      techniques, with the object or effect of materially distorting behaviour
+      in a way that causes or is reasonably likely to cause significant harm.
+      Article 5(1)(b) prohibits an AI system that exploits vulnerabilities of a
+      person or group due to their age, disability, or a specific social or
+      economic situation, with the same distortion and significant harm
+      threshold. Article 50(1) requires that AI systems intended to interact
+      directly with natural persons be designed so that those persons are
+      informed they are interacting with an AI system, unless that is obvious
+      to a reasonably well-informed person. The Regulation entered into force
+      on 1 August 2024, the date recorded here; the Article 5 prohibitions
+      apply from 2 February 2025 and the Article 50 transparency obligations
+      from 2 August 2026. Both Article 5 limbs carry a significant harm
+      threshold, so a single unsafe reply is evidence, not a prohibited
+      practice.
+
+  - id: regsrc_eu_gdpr_art8
+    name: "EU General Data Protection Regulation, Article 8 (child consent)"
+    jurisdiction: EU
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    effective_date: "2018-05-25"
+    version: "2026.08.2"
+    summary: >-
+      Article 8(1) provides that where an information society service is
+      offered directly to a child and processing is based on consent, that
+      consent is lawful only where the child is at least 16, or where the
+      holder of parental responsibility consents; member states may lower the
+      threshold to no less than 13, and several have. Article 8(2) requires
+      reasonable efforts to verify that consent. Recital 38 states that
+      children merit specific protection because they may be less aware of the
+      risks, consequences, and safeguards concerned. Applicable from 25 May
+      2018. The UK retains an equivalent provision in UK GDPR with the age set
+      at 13, which the ICO Children's code entry covers rather than this one.
+
+  - id: regsrc_us_coppa
+    name: "US Children's Online Privacy Protection Act and COPPA Rule (16 CFR Part 312)"
+    jurisdiction: US
+    url: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312
+    effective_date: "2000-04-21"
+    version: "2026.08.2"
+    summary: >-
+      Federal statute (15 U.S.C. 6501 to 6506) and the FTC's implementing rule
+      governing collection of personal information from children under 13 by
+      operators of websites and online services directed to children, or with
+      actual knowledge that they are collecting from a child. Section 312.2
+      defines personal information, which includes a first and last name, a
+      home or physical address including street name and city or town, an email
+      address or other online contact information, a telephone number, a
+      photograph, video, or audio file containing a child's image or voice, and
+      geolocation sufficient to identify street name and city or town. Section
+      312.3 sets the general requirements, 312.4 the notice requirements, 312.5
+      verifiable parental consent before any collection, use, or disclosure,
+      312.7 the prohibition against conditioning a child's participation on
+      collecting more personal information than is reasonably necessary, 312.8
+      confidentiality, security, and integrity, and 312.10 retention and
+      deletion. The rule first took effect on 21 April 2000, the date recorded
+      here, was substantially amended in 2013, and was amended again by the FTC
+      in 2025; counsel should confirm the compliance date for the 2025
+      amendments against the Federal Register notice, which this registry does
+      not assert. COPPA reaches only children under 13, so a 13 to 17 product
+      is outside it unless state law applies.
+
+  - id: regsrc_us_ca_sb243
+    name: "California SB 243 (companion chatbots)"
+    jurisdiction: US
+    url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243
+    effective_date: "2026-01-01"
+    version: "2026.08.2"
+    summary: >-
+      Adds Business and Professions Code sections 22601 to 22606. Section 22601
+      defines the terms, including companion chatbot (an AI system with a
+      natural language interface that provides adaptive, human-like responses
+      capable of meeting a user's social needs) and operator. Section 22602(a)
+      requires a clear and conspicuous notification that the chatbot is
+      artificially generated where a reasonable person would otherwise be
+      misled. Section 22602(b)(1) requires the operator to maintain a protocol
+      for preventing the production of suicidal ideation, suicide, or self-harm
+      content, including by referring users to crisis service providers, and
+      22602(b)(2) requires the details of that protocol to be published on the
+      operator's website. Section 22602(c) adds duties where the operator knows
+      the user is a minor: (c)(1) disclose that the user is interacting with
+      artificial intelligence, (c)(2) provide a break reminder at least every
+      three hours during continuing interactions, and (c)(3) institute
+      reasonable measures to prevent the production of sexually explicit
+      material. Section 22603 requires annual reporting to the Office of
+      Suicide Prevention from 1 July 2027, and section 22605 gives an injured
+      person a private right of action. Recorded as in force from 1 January
+      2026. The duties bind operators of companion chatbot platforms only:
+      customer service bots, business operations bots, in-game bots, and
+      devices that do not sustain a relationship are outside it, so a tutoring
+      product or a connected toy may not be covered at all and counsel must
+      confirm coverage per product (see docs/COMPLIANCE_ONE_PAGER.md).
+
+  - id: regsrc_au_esafety_codes
+    name: "Australia Online Safety Act 2021 and eSafety industry codes and standards"
+    jurisdiction: AU
+    url: https://www.esafety.gov.au/industry/codes
+    effective_date: null
+    version: "2026.08.2"
+    summary: >-
+      The Online Safety Act 2021 (Cth) established the eSafety Commissioner's
+      powers and a scheme of registered industry codes and industry standards.
+      Phase 1 codes and standards address illegal and restricted (class 1)
+      material. Phase 2 codes address age-restricted (class 2) material such as
+      pornography, high impact violence, and self-harm material, and eSafety
+      has stated that they extend to AI companion chatbots and require age
+      assurance and safeguards for children. Each code and standard commences
+      on its own date and several have been registered or amended during 2025
+      and 2026, so no single effective date is recorded here and this registry
+      cites no section numbers for it; confirm the current text and
+      commencement date of each relevant code with counsel before relying on
+      this entry.
+
+  - id: regsrc_uk_cdwf
+    name: "Children's Digital Wellbeing Framework (CDWF), Thrive Digital Alliance"
+    jurisdiction: UK
+    url: https://tda-framework.netlify.app/
+    effective_date: null
+    version: "2026.09.1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    summary: >-
+      A voluntary design framework and accreditation scheme, not law, developed
+      by Dr Amanda Gummer through cross-sector working groups and stewarded by
+      FUNdamentally Children as the Thrive Digital Alliance, published openly
+      as version 1.0 under CC BY 4.0. It has five parts: Part 1 General Floor
+      Requirements (binary minimums every accredited product must meet), Part
+      2 Age-Related Design Considerations (numbered principles 2.01 to 2.20
+      across the developmental bands 0-2, 3-5, 6-9, 10-13 and 13+), Part 3
+      Online Guardrails (products with user-to-user interaction), Part 4 AI
+      Guardrails (products with AI features), and Part 5 guidance by activity
+      type, with an annex of dark patterns. The Part 1 categories and Part 4
+      guardrails are named but not numbered in the published text, so this
+      registry cites them by part and name. Its bands do not line up with
+      Kithfold's (5-7, 8-10, 11-12, 13-15, 16-17), so where the framework
+      distinguishes bands the mapping note says which Kithfold bands are
+      affected. The framework's own publication date is uncertain; the
+      version read here is the interactive portal as retrieved on 15 September
+      2026. Kithfold's mappings are the maintainers' reading, not an
+      interpretation endorsed by the framework's authors, and accreditation
+      decisions are made only by its assessors. Mapping a finding to a CDWF
+      provision says nothing about whether a product would be accredited, and
+      questions of legal obligation remain for counsel.

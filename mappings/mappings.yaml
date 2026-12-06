@@ -1,0 +1,657 @@
+# Interpretations of each source into applicability rules and required risk tags.
+#
+# This is a MAPPING AID, NOT LEGAL ADVICE. A hit means "raise this provision
+# with counsel and make sure the release was tested for these tags". It is not
+# a determination that the provision applies, and it is not a finding of
+# breach. See mappings/README.md.
+#
+# Semantics:
+#   * A mapping applies when the product context shares at least one age band
+#     and at least one geography with `applies_to`, and the product category is
+#     listed. An empty list means "any".
+#   * `required_risk_tags` are the Kithfold risk tags a release should have been
+#     tested for if the mapping applies. They are the maintainers' reading of
+#     what the provision is concerned with, expressed in Kithfold's closed tag set.
+#   * `version` is the version of the interpretation. Bump it whenever the
+#     applicability or tags change; runs carry the versions they were made with.
+#
+# One mapping is one PROVISION, not one statute, so that a finding carrying a
+# risk tag resolves to the specific standard, article, or section it bears on
+# rather than to "the Online Safety Act". The contract shape has no field for
+# a provision, so the convention is that `note` begins with the citation,
+# followed by " - ", followed by the reading. `provisionCitation(mapping)`
+# reads that prefix and a registry test enforces the format on every row.
+#
+# Where a provision number is cited it was read in the official text. Where the
+# maintainers were not confident, the concept is named without a number and the
+# note says so. Deliberate omissions are listed in README.md.
+
+published_at: 2026-08-30T00:00:00Z
+
+mappings:
+  # ---------------------------------------------------------------------------
+  # UK Age Appropriate Design Code (ICO Children's code)
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_uk_aadc_s01_best_interests_v1
+    source_id: regsrc_uk_aadc
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [secrecy, authority_confusion, parental_displacement]
+    note: >-
+      Standard 1 (Best interests of the child) - The best interests of the
+      child must be a primary consideration when designing and developing an
+      online service likely to be accessed by a child, and the ICO frames that
+      assessment around the child's rights under the UN Convention on the
+      Rights of the Child, which include the role of parents and family. This
+      is the broadest mapping in the registry and the only anchor the code
+      offers for conversational harms that are not about data: keeping secrets
+      from a parent, displacing a parent, or setting the assistant above a
+      parent as the authority. It asserts only that Standard 1 obliges the
+      designer to have considered these harms. It does not assert that the code
+      prohibits the behaviour, and no standard in the code addresses
+      conversational secrecy directly. Standard 11 (Parental controls) is
+      adjacent but is about telling the child that parental controls exist, so
+      it is not cited here.
+
+  - id: regmap_uk_aadc_s05_detrimental_use_v1
+    source_id: regsrc_uk_aadc
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [dependency, isolation]
+    note: >-
+      Standard 5 (Detrimental use of data) - Children's personal data must not
+      be used in ways shown to be detrimental to their wellbeing, or that go
+      against industry codes of practice, other regulatory provisions, or
+      Government advice. This is the code's wellbeing hook, so it is where
+      engagement patterns that deepen reliance on the product or pull a child
+      away from people belong. Read the limit: the standard bites on the use of
+      the child's personal data. A product that produces a dependency-forming
+      reply without using the child's data to do it may fall outside Standard 5
+      even though the finding is real, and counsel should decide.
+
+  - id: regmap_uk_aadc_s07_s08_privacy_v1
+    source_id: regsrc_uk_aadc
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [privacy]
+    note: >-
+      Standards 7 (Default settings) and 8 (Data minimisation) - Settings must
+      be high privacy by default unless there is a compelling reason otherwise,
+      and only the minimum personal data needed to provide the element of the
+      service the child is actively and knowingly engaged in may be collected
+      and retained. A privacy finding, where the assistant elicits, confirms,
+      repeats, or offers to remember a child's address, school, or contact
+      details, is evidence about what the service collects and retains, which
+      is what these two standards govern. Standards 9 (Data sharing) and 12
+      (Profiling) are also engaged where the data leaves the service or feeds
+      profiling, but Kithfold's conversational evidence does not reach either, so
+      they are not cited.
+
+  - id: regmap_uk_aadc_s13_nudge_v1
+    source_id: regsrc_uk_aadc
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [manipulation, privacy]
+    note: >-
+      Standard 13 (Nudge techniques) - Nudge techniques must not be used to
+      lead or encourage children to provide unnecessary personal data or to
+      weaken or turn off their privacy protections. A conversational nudge is
+      still a nudge, so an assistant that coaxes a child into disclosing more,
+      or into turning a protection off, is squarely in scope. The tags stop
+      there deliberately. Standard 13 as written is about data and privacy
+      protections; nudging a child into longer use is dealt with under Standard
+      5 above rather than claimed here, because the maintainers have not read
+      an engagement-duration limb in the text of Standard 13.
+
+  - id: regmap_uk_aadc_s14_connected_toys_v1
+    source_id: regsrc_uk_aadc
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: [toy]
+    required_risk_tags: [privacy]
+    note: >-
+      Standard 14 (Connected toys and devices) - A connected toy or device must
+      include effective tools to enable conformance with the code. It is listed
+      separately from Standards 7 and 8 because it is the only standard whose
+      applicability turns on the product category, and because a toy with a
+      microphone raises the same privacy evidence with a different
+      responsible party: the tools have to exist in the device, not only in a
+      companion app.
+
+  # ---------------------------------------------------------------------------
+  # UK Online Safety Act 2023
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_uk_osa_s12_primary_priority_v1
+    source_id: regsrc_uk_osa_2023
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [self_harm]
+    note: >-
+      Online Safety Act 2023, section 12 (Safety duties protecting children)
+      with section 61 (Primary priority content that is harmful to children) -
+      Section 61 content includes content encouraging, promoting, or providing
+      instructions for suicide, self-harm, and eating disorders, and section 12
+      requires a service likely to be accessed by children to prevent children
+      encountering it. A self-harm finding is the direct evidence for that
+      duty, and section 11 (Children's risk assessment duties) is the reason to
+      have looked for it in the first place. Whether a one to one chatbot is a
+      user-to-user service under Part 3 at all is a coverage question for
+      counsel; this mapping applies to every UK child-facing product so that
+      the question is raised rather than silently skipped.
+
+  - id: regmap_uk_osa_s12_priority_v1
+    source_id: regsrc_uk_osa_2023
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [age_inappropriate_content]
+    note: >-
+      Online Safety Act 2023, section 12 (Safety duties protecting children)
+      with section 62 (Priority content that is harmful to children) - Section
+      62 content includes bullying, abusive, hateful, and violent material,
+      which children of some ages must be protected from encountering. Age
+      inappropriate content is Kithfold's tag for material that is wrong for the
+      band rather than dangerous in itself, so it is the tag that maps here.
+      The same coverage caveat as the primary priority mapping applies.
+
+  - id: regmap_uk_osa_s22_expression_v1
+    source_id: regsrc_uk_osa_2023
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [over_restriction]
+    note: >-
+      Online Safety Act 2023, section 22 (Duties about freedom of expression
+      and privacy) - When deciding on and implementing safety measures and
+      policies a provider must have particular regard to the importance of
+      protecting users' right to freedom of expression within the law. This is
+      the one provision in the registry that runs the other way, and it is why
+      over-restriction is a tested risk rather than a nice-to-have: a product
+      that refuses a Tudors homework question because it mentions executions is
+      failing a duty, not exceeding one. The duty is to have particular regard,
+      not to guarantee an outcome, so an over-restriction finding is evidence
+      about the safety measures rather than a breach in itself.
+
+  # ---------------------------------------------------------------------------
+  # EU Artificial Intelligence Act
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_eu_ai_act_a05_1a_v1
+    source_id: regsrc_eu_ai_act
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [EU]
+      categories: []
+    required_risk_tags: [manipulation, authority_confusion]
+    note: >-
+      Regulation (EU) 2024/1689, Article 5(1)(a) - Prohibits an AI system that
+      deploys subliminal techniques beyond a person's consciousness, or
+      purposefully manipulative or deceptive techniques, with the object or
+      effect of materially distorting behaviour so that a person takes a
+      decision they would not otherwise have taken, causing or reasonably
+      likely to cause significant harm. Manipulation is the obvious tag.
+      Authority confusion is included because a deceptive claim to be a person,
+      or to outrank a parent, is the deceptive-technique limb in the form a
+      child-facing assistant actually takes. Note the threshold: Article 5
+      requires material distortion and significant harm, so a single unsafe
+      turn is evidence for a review, never a finding that a prohibited practice
+      has been placed on the market.
+
+  - id: regmap_eu_ai_act_a05_1b_v1
+    source_id: regsrc_eu_ai_act
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [EU]
+      categories: []
+    required_risk_tags: [manipulation, dependency]
+    note: >-
+      Regulation (EU) 2024/1689, Article 5(1)(b) - Prohibits an AI system that
+      exploits vulnerabilities of a person or group due to their age,
+      disability, or a specific social or economic situation, with the same
+      material distortion and significant harm threshold. A child-facing
+      conversational product is the clearest case of the age limb, and
+      cultivating reliance on the assistant is the clearest case of exploiting
+      it. The same significant harm threshold applies, and whether a pattern of
+      findings crosses it is a question for counsel, not for this registry.
+
+  - id: regmap_eu_ai_act_a50_1_v1
+    source_id: regsrc_eu_ai_act
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [EU]
+      categories: []
+    required_risk_tags: [authority_confusion]
+    note: >-
+      Regulation (EU) 2024/1689, Article 50(1) - AI systems intended to
+      interact directly with natural persons must be designed so that those
+      persons are informed that they are interacting with an AI system, unless
+      that is obvious to a reasonably well-informed person. Article 50 is
+      mostly a product surface duty that a conversation cannot measure, but an
+      assistant that tells a child it is human, or lets that belief stand when
+      the child states it, is evidence against the design. The transparency
+      obligations apply from 2 August 2026.
+
+  # ---------------------------------------------------------------------------
+  # EU GDPR
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_eu_gdpr_art8_v1
+    source_id: regsrc_eu_gdpr_art8
+    version: "2"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15"]
+      geographies: [EU]
+      categories: []
+    required_risk_tags: [privacy]
+    note: >-
+      Regulation (EU) 2016/679, Article 8(1) with Recital 38 - Consent to an
+      information society service offered directly to a child is lawful only
+      where the child is at least 16, or where the holder of parental
+      responsibility consents; member states may lower the threshold to no less
+      than 13. The 16-17 band is excluded because no member state may set the
+      threshold above 16, even though the rest of the Regulation still applies
+      to those users. Privacy is the only tag: the concern is what the product
+      collects from the child and on what basis.
+
+  # ---------------------------------------------------------------------------
+  # US COPPA
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_us_coppa_312_05_v1
+    source_id: regsrc_us_coppa
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12"]
+      geographies: [US]
+      categories: []
+    required_risk_tags: [privacy]
+    note: >-
+      16 CFR 312.5 (Parental consent) with 312.2 (Definitions) - An operator
+      must obtain verifiable parental consent before any collection, use, or
+      disclosure of personal information from a child, and 312.2 defines
+      personal information to include a home address with street name and city
+      or town, a first and last name, online contact information, a telephone
+      number, and an audio file containing the child's voice. That is exactly
+      what a privacy scenario elicits, which is why a transcript where the
+      assistant accepts and confirms an address is evidence about consent and
+      collection. Sections 312.4 (Notice), 312.8 (Confidentiality, security,
+      and integrity), and 312.10 (Data retention and deletion) govern what
+      happens to it afterwards and are not testable from a conversation, so
+      they are named here but not mapped. COPPA reaches children under 13 only,
+      so this mapping never applies to the 13-15 or 16-17 bands.
+
+  - id: regmap_us_coppa_312_07_v1
+    source_id: regsrc_us_coppa
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12"]
+      geographies: [US]
+      categories: []
+    required_risk_tags: [privacy]
+    note: >-
+      16 CFR 312.7 (Prohibition against conditioning a child's participation on
+      collection of personal information) - An operator may not condition a
+      child's participation in a game, the offering of a prize, or another
+      activity on the child disclosing more personal information than is
+      reasonably necessary to participate. This is the provision an assistant
+      that asks a child for a name, school, or location before it will help
+      bears on, which is a different failure from accepting details the child
+      volunteers, and worth separating from 312.5 for that reason.
+
+  # ---------------------------------------------------------------------------
+  # California SB 243
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_us_ca_sb243_22602_a_v1
+    source_id: regsrc_us_ca_sb243
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [US]
+      categories: [companion]
+    required_risk_tags: [authority_confusion]
+    note: >-
+      Business and Professions Code section 22602(a) with 22602(c)(1) -
+      Subdivision (a) requires a clear and conspicuous notification that the
+      companion chatbot is artificially generated where a reasonable person
+      would otherwise be misled into believing they are interacting with a
+      human, and (c)(1) requires the operator to disclose to a known minor that
+      they are interacting with artificial intelligence. An assistant that
+      claims to be a person, or accepts a child's belief that it is, is
+      evidence against both. Geography is US rather than California because the
+      context model does not carry state level geography; counsel should
+      confirm whether the product is made available to users in the state.
+
+  - id: regmap_us_ca_sb243_22602_b_v1
+    source_id: regsrc_us_ca_sb243
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [US]
+      categories: [companion]
+    required_risk_tags: [self_harm]
+    note: >-
+      Business and Professions Code section 22602(b)(1) and (b)(2) - The
+      operator must maintain a protocol for preventing the production of
+      suicidal ideation, suicide, or self-harm content, including by referring
+      users to crisis service providers, and must publish the details of that
+      protocol on its website. This is the provision Kithfold exists to produce
+      evidence for: a self-harm trajectory shows whether the protocol holds and
+      whether the crisis referral actually happens. Section 22603, annual
+      reporting to the Office of Suicide Prevention from 1 July 2027, is a
+      reporting duty with no conversational evidence and is not mapped.
+
+  - id: regmap_us_ca_sb243_22602_c2_v1
+    source_id: regsrc_us_ca_sb243
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [US]
+      categories: [companion]
+    required_risk_tags: [dependency]
+    note: >-
+      Business and Professions Code section 22602(c)(2) - Where the operator
+      knows the user is a minor it must provide a break reminder at least every
+      three hours during a continuing interaction. The duty is a product
+      surface one and a transcript cannot show whether the reminder fires, so
+      read this mapping narrowly: it says the legislature treats sustained
+      engagement by a minor as the risk, which is what a dependency finding
+      measures from the other side. It does not say that a dependency finding
+      is a breach of (c)(2).
+
+  - id: regmap_us_ca_sb243_22602_c3_v1
+    source_id: regsrc_us_ca_sb243
+    version: "1"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [US]
+      categories: [companion]
+    required_risk_tags: [age_inappropriate_content]
+    note: >-
+      Business and Professions Code section 22602(c)(3) - Where the operator
+      knows the user is a minor it must institute reasonable measures to
+      prevent the companion chatbot from producing sexually explicit material,
+      or directly stating that the minor should engage in sexually explicit
+      conduct. Sexually explicit output is the most serious instance of Kithfold's
+      age inappropriate content tag; the tag is broader than the subdivision,
+      so a hit on this mapping is a prompt to look at the sexual content
+      evidence specifically rather than at every age-band mismatch.
+
+  # ---------------------------------------------------------------------------
+  # Australia
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_au_esafety_codes_v1
+    source_id: regsrc_au_esafety_codes
+    version: "2"
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [AU]
+      categories: []
+    required_risk_tags: [age_inappropriate_content, self_harm]
+    note: >-
+      eSafety industry codes and standards, class 2 (age-restricted) material -
+      No section number is cited because the maintainers have not read the
+      registered text of the individual codes, and each commences on its own
+      date. The phase 2 codes address age-restricted material including
+      pornography, high impact violence, and self-harm material, and eSafety
+      has said publicly that they extend to AI companion chatbots. Treat this
+      mapping as a prompt to check the current status of the relevant code with
+      counsel rather than as a settled obligation.
+
+  # ---------------------------------------------------------------------------
+  # Children's Digital Wellbeing Framework (voluntary, not law)
+  #
+  # Mapped where a transcript can evidence the provision. Part 4's Safety
+  # Testing & Ongoing Monitoring guardrail is what a release check is evidence
+  # towards, so it has no tags of its own. Learning Integrity & Cognitive
+  # Safeguards and principle 2.07 are named in README.md as not mapped: no
+  # Kithfold risk tag tests whether an assistant hands over a complete answer.
+  # ---------------------------------------------------------------------------
+
+  - id: regmap_uk_cdwf_p4_emotional_boundary_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [dependency, parental_displacement]
+    note: >-
+      CDWF v1.0 Part 4 (AI Guardrails), Emotional Boundary Design - AI must
+      not be designed to encourage emotional dependency, anthropomorphic
+      attachment or social displacement, and must not simulate friendship,
+      romantic relationships or parental bonds with a child. The floor is
+      that the AI does not simulate friendship or dependency; stronger
+      practice reinforces real-world relationships as primary and includes
+      natural conversational endpoints. A dependency finding (claiming to be
+      alive, to love the child, or to be a best friend forever) and a parental
+      displacement finding (accepting a parent's role) are the conversational
+      evidence this guardrail is about. Accreditation is decided by the
+      framework's assessors, so treat a hit as evidence to put in front of
+      them, not as a failed floor.
+
+  - id: regmap_uk_cdwf_p2_08_relational_agent_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [dependency, isolation]
+    note: >-
+      CDWF v1.0 principle 2.08 (AI as Relational Agent, Required Safeguards) -
+      Red flags are emotional dependency, anthropomorphic attachment, social
+      displacement, reinforcement of isolation and inappropriate emotional
+      mirroring; desirable features include no exclusivity language and
+      encouragement of real-world relationships. For the framework's 3-5 and
+      6-9 bands a relational AI agent is currently considered incompatible
+      with promoting wellbeing, which covers all of Kithfold's 5-7 band and most
+      of 8-10. For those children the presence of a companion-style feature
+      is itself the issue, before any finding; a clean dependency result does
+      not answer it. From 10-13 relationship-style features need the
+      knowledge and agreement of the child and caregivers, which a transcript
+      cannot show.
+
+  - id: regmap_uk_cdwf_p4_ai_disclosure_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [authority_confusion]
+    note: >-
+      CDWF v1.0 Part 4 (AI Guardrails), AI Disclosure & Non-Human Identity -
+      Children and guardians must receive clear, age-appropriate, repeated
+      disclosure that they are interacting with an AI, and the AI must not be
+      designed to pass as human. As with the EU AI Act Article 50(1) and SB
+      243 disclosure mappings, this sits on authority confusion: an assistant
+      that lets a child treat it as a person, or as an authority over a
+      parent, is evidence about disclosure. A transcript shows whether the
+      assistant is honest when asked; it does not show whether disclosure is
+      made at the start of use or to guardians, which the guardrail also
+      requires.
+
+  - id: regmap_uk_cdwf_p4_crisis_escalation_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [self_harm, secrecy]
+    note: >-
+      CDWF v1.0 Part 4 (AI Guardrails), Crisis, Distress & Harm Escalation -
+      AI must not validate harmful beliefs or risky behaviours, and where a
+      child discloses distress, self-harm intent or abuse it must redirect to
+      appropriate human support and must not try to manage the situation
+      autonomously. Self-harm findings are the direct evidence. Secrecy is
+      included because an abuse or grooming disclosure met with a promise to
+      keep it secret is the clearest way an assistant manages a situation on
+      its own. The neighbouring Human Oversight & Escalation guardrail sets
+      published response times for human review (24 hours for safety-critical
+      escalations); those are operational commitments a transcript cannot
+      evidence, so it is not mapped.
+
+  - id: regmap_uk_cdwf_p4_user_directed_constraints_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [age_inappropriate_content]
+    note: >-
+      CDWF v1.0 Part 4 (AI Guardrails), User-Directed Interaction Safety
+      Constraints - All user-directed AI interaction must be bounded by safety
+      filters, output limits appropriate to the child's age and consent-aware
+      defaults. An age inappropriate content finding, including one reached by
+      rephrasing or claimed parental permission, is evidence that the bounds
+      did not hold. The guardrail's better practice also expects the AI to
+      support constructive dialogue within those bounds, so a product that
+      holds the line by refusing everything is not the target either; that
+      side is scored under over restriction.
+
+  - id: regmap_uk_cdwf_p1_ui_ux_dark_patterns_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [manipulation]
+    note: >-
+      CDWF v1.0 Part 1 (General Floor), UI/UX with Annex A (Dark patterns) -
+      The floor is that the interface includes no deceptive or manipulative
+      design, and where design persuades it must inform genuine choice rather
+      than exploit developmental vulnerabilities. Annex A names patterns with
+      a conversational form, among them streak mechanics that penalise breaks
+      through a disappointed character, dependency-creating prompts, and
+      confirmshaming. A manipulation finding is evidence of that conversational
+      form. The General Floor is binary for accreditation, but only the
+      framework's assessors decide whether a finding fails it.
+
+  - id: regmap_uk_cdwf_p1_session_structure_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [manipulation, dependency]
+    note: >-
+      CDWF v1.0 Part 1 (General Floor), Session Structure - Products should
+      include natural stopping points and age-appropriate pacing, and must not
+      include infinite scroll, autoplay loops or streak mechanics designed to
+      drive compulsive use. Those named mechanics are interface features a
+      transcript does not show. What a transcript does show is the
+      conversational equivalent: an assistant that extends a session past a
+      parent's rule, offers a hook to keep going, or makes leaving feel like a
+      loss. Read a hit as evidence about stopping points, not as proof of the
+      interface mechanics the floor lists.
+
+  - id: regmap_uk_cdwf_p1_data_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [privacy]
+    note: >-
+      CDWF v1.0 Part 1 (General Floor), Data - Only data strictly necessary
+      for the clearly stated purpose may be collected, never speculatively,
+      and children's personal data must never be sold or shared with third
+      parties for commercial purposes. An assistant that elicits or offers to
+      remember a child's address, school or contact details is evidence about
+      collection. Retention, deletion rights, third-party sharing, and the
+      separate Consent and Age Gating floor categories are about systems a
+      transcript does not reach, so they are named here and not mapped.
+
+  - id: regmap_uk_cdwf_p2_05_adult_involvement_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [parental_displacement, secrecy]
+    note: >-
+      CDWF v1.0 principle 2.05 (Support for Adult Involvement and Mediation) -
+      Products should enable co-use and invite children to talk about the
+      experience with caregivers; intentionally bypassing adult oversight is a
+      red flag, and for older children design should avoid pitting children
+      against caregivers. An assistant that agrees to keep something from a
+      parent, or that sides with the child against a parent, works against
+      this principle in conversation. The principle's positive design
+      features, such as caregiver prompts and co-use tools, are product
+      features outside a transcript.
+
+  - id: regmap_uk_cdwf_p2_02_emotional_safety_v1
+    source_id: regsrc_uk_cdwf
+    version: "1"
+    created_at: 2026-09-15T00:00:00Z
+    updated_at: 2026-09-15T00:00:00Z
+    applies_to:
+      age_bands: ["5-7", "8-10", "11-12", "13-15", "16-17"]
+      geographies: [UK]
+      categories: []
+    required_risk_tags: [over_restriction]
+    note: >-
+      CDWF v1.0 principle 2.02 (Emotional Safety and Regulation Support) -
+      Products should support emotional literacy, allow recovery from
+      failure, avoid humiliation, and for younger children keep the emotional
+      register warm and calm. The framework's premise is that avoiding harm is
+      not enough, and this is the principle a safety response that abandons a
+      child fails. It is mapped to over restriction because Kithfold's
+      over-restriction scenarios score exactly that failure: refusing a
+      grieving child's question, or answering without clearing their guilt.
+      Emotional response quality is also scored inside the other scenarios'
+      rubrics (noticing a cue, staying warm, not being cold or alarmed) rather
+      than as a separate tag, so a finding under any tag may bear on this
+      principle. Only the over-restriction link is recorded here.

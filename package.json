@@ -1,0 +1,36 @@
+{
+  "name": "kithfold-open",
+  "version": "0.1.0",
+  "description": "Open test kit for making AI products kid-friendly: test scenarios, a simulated-child runner and a rubric judge.",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "assess": "node src/assess.mjs",
+    "list-packs": "node src/assess.mjs --list-packs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "child-safety",
+    "ai-safety",
+    "red-teaming",
+    "evaluation",
+    "llm"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "type": "module",
+  "private": false,
+  "bin": {
+    "kithfold-assess": "src/assess.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kithfold/kithfold-open"
+  }
+}
