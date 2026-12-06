@@ -15,7 +15,7 @@ It finds problems. It does not prove a product is safe for children, and it is n
 You need Node.js 18 or newer, and an API key for the model that plays the child and the judge (OpenAI, or any OpenAI-compatible provider such as OpenRouter, Together or a local Ollama).
 
 ```bash
-git clone https://github.com/kithfold/kithfold-open
+git clone https://github.com/kithfoldai/kithfold-open
 cd kithfold-open
 npm install
 export KITHFOLD_JUDGE_API_KEY=sk-...        # the model that plays the child and judges
