@@ -56,6 +56,28 @@ If your bot takes `{"message": "...", "history": [...]}` and answers `{"reply": 
 - The scenarios use **simulated children only**. Never put real children's conversations into this tool without proper consent and safeguarding.
 - Only test products you own or have permission to test.
 
+## Sharing your results (optional)
+
+At the end of a run in a terminal, the kit asks:
+
+```
+Share your summary with Kithfold to help make kids' AI safer? (Y/n)
+```
+
+Press Enter to share, or type `n` to keep everything on your machine.
+
+**What is shared:** kit version, pack name and version, run date, judge model name, the overall result, and for each scenario its guideline, age band, verdict and severity. It also includes a product name, but only if you give one with `--product`.
+
+**What is never shared:** conversations, your endpoint URL, API keys, system prompts, or anything else from your machine.
+
+A copy of exactly what was sent is saved next to your report as `*-shared-summary.json`.
+
+- `--share` shares without asking, and `--no-share` never shares.
+- In CI and other non-interactive runs, the kit never shares unless you pass `--share`.
+- `KITHFOLD_SHARE=0` switches sharing off everywhere.
+
+Kithfold uses shared summaries to see how products are doing across the field. With your permission, we may also list your results on a public "Tested with the Kithfold Ten" page. We never list a product unless its maker asks us to.
+
 ## Contributing
 
 New scenarios, age bands, languages and law mappings are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

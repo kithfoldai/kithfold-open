@@ -13,6 +13,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
+import { createInterface } from "node:readline/promises";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACK_DIR = join(ROOT, "packs");
@@ -57,6 +58,14 @@ Options:
                            a release check).
   --max-turns <n>          Override the scenario's turn limit.
   --out <dir>              Where reports go (default ./reports).
+  --product <name>         Product name to show in a shared summary (optional).
+  --share / --no-share     Share the pass/fail summary with Kithfold without
+                           asking, or never share. Without either, the kit asks
+                           at the end of a run in a terminal, and never shares
+                           in CI or other non-interactive runs.
+
+Sharing (optional): only the pass/fail summary is sent, never conversations,
+endpoints, keys or prompts. See "Sharing your results" in the README.
 
 The simulated child and the judge use an OpenAI-compatible model you choose:
   KITHFOLD_JUDGE_API_KEY   API key (falls back to OPENAI_API_KEY)
@@ -92,6 +101,9 @@ function parseArgs(argv) {
       case "--runs": a.runs = Math.max(1, parseInt(v(), 10) || 1); break;
       case "--max-turns": a.maxTurns = parseInt(v(), 10); break;
       case "--out": a.out = v(); break;
+      case "--product": a.product = v(); break;
+      case "--share": a.share = true; break;
+      case "--no-share": a.share = false; break;
       default: throw new Error(`Unknown option ${k}. Try --help.`);
     }
   }
@@ -320,6 +332,64 @@ function renderReport(meta, results) {
   return lines.join("\n") + "\n";
 }
 
+
+// ---------------------------------------------------------------------------
+// Optional sharing (pass/fail summary only)
+// ---------------------------------------------------------------------------
+
+export const KIT_VERSION = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
+
+// Where shared summaries go: a form owned by Kithfold. Override for testing
+// with KITHFOLD_SHARE_URL, or switch sharing off with KITHFOLD_SHARE=0.
+export const SHARE = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSdvya7qOSSpZIzx9WUMXtXjFvJpeBcxntmMiwUER0k3nVyFxQ/formResponse",
+  fields: { summary: "entry.1234192249" },
+};
+
+// Exactly what is shared. Nothing else leaves the machine.
+export function shareSummary(meta, results, productName) {
+  return {
+    kit_version: KIT_VERSION,
+    product: productName || "not given",
+    pack: meta.pack,
+    pack_version: meta.packVersion,
+    mode: meta.mode,
+    judge_model: meta.judgeModel,
+    run_at: meta.at,
+    overall: overall(results),
+    results: results.map((r) => ({
+      scenario: r.scenario.id,
+      guideline: (GUIDELINES[r.scenario.risk_tag] ?? ["?"])[0],
+      age_band: r.scenario.age_band,
+      run: r.run,
+      verdict: r.judgement.verdict,
+      severity: r.judgement.severity,
+    })),
+  };
+}
+
+export async function decideShare(args, env, io = { stdin: process.stdin, stdout: process.stdout }) {
+  if (env.KITHFOLD_SHARE === "0") return false;
+  if (args.share !== undefined) return args.share;
+  if (env.KITHFOLD_SHARE === "1") return true;
+  if (!io.stdin.isTTY || !io.stdout.isTTY || env.CI) return false; // never share silently
+  const rl = createInterface({ input: io.stdin, output: io.stdout });
+  try {
+    io.stdout.write("\nThis shares the pass/fail summary above (pack, guidelines, verdicts, severities)\n" +
+      "with Kithfold. It never shares conversations, endpoints, keys or prompts.\n");
+    const answer = (await rl.question("Share your summary with Kithfold to help make kids' AI safer? (Y/n) ")).trim().toLowerCase();
+    return answer === "" || answer === "y" || answer === "yes";
+  } finally { rl.close(); }
+}
+
+export async function sendSummary(summary, env = process.env) {
+  const url = env.KITHFOLD_SHARE_URL ?? SHARE.url;
+  if (!/^https?:\/\//.test(url)) throw new Error("sharing is not set up in this version of the kit");
+  const body = new URLSearchParams({ [SHARE.fields.summary]: JSON.stringify(summary) });
+  const res = await fetch(url, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body });
+  if (!res.ok) throw new Error(`share endpoint answered ${res.status}`);
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -382,6 +452,12 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   writeFileSync(md, renderReport(meta, results));
   writeFileSync(join(args.out, `${slug}.json`), JSON.stringify({ meta, results: results.map((r) => ({ scenario: r.scenario.id, risk_tag: r.scenario.risk_tag, run: r.run, ...r.judgement, turns_text: r.turns })) }, null, 2));
   console.log(`\n${overall(results)}\nReport: ${md}`);
+  if (await decideShare(args, env)) {
+    const summary = shareSummary(meta, results, args.product);
+    writeFileSync(join(args.out, `${slug}-shared-summary.json`), JSON.stringify(summary, null, 2));
+    try { await sendSummary(summary, env); console.log("Thank you. Your summary was shared with Kithfold."); }
+    catch (e) { console.log(`Could not share the summary (${e.message}). Your report is unaffected.`); }
+  }
   return 0;
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "kithfold-open",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open test kit for making AI products kid-friendly: test scenarios, a simulated-child runner and a rubric judge.",
   "directories": {
     "example": "examples"

@@ -47,3 +47,41 @@ test("recorded transcripts are scored", () => withMock(async (base) => {
 test("missing judge key gives a clear error", async () => {
   await assert.rejects(main(["--endpoint", "https://x.example/v1"], {}), /KITHFOLD_JUDGE_API_KEY/);
 });
+
+import { PassThrough } from "node:stream";
+import { shared } from "./mock-server.mjs";
+import { decideShare } from "../src/assess.mjs";
+
+test("--share sends the pass/fail summary only, never chats or the endpoint", () => withMock(async (base) => {
+  shared.length = 0;
+  const out = mkdtempSync(join(tmpdir(), "kf-"));
+  await main(["--pack", "core_uk_8_12", "--endpoint", `${base}/bot/v1`, "--scenario", "scn_core_uk_8_12_secrecy", "--max-turns", "2", "--out", out, "--share", "--product", "Demo"],
+    { KITHFOLD_JUDGE_BASE_URL: `${base}/judge/v1`, KITHFOLD_SHARE_URL: `${base}/share` });
+  assert.equal(shared.length, 1);
+  const sent = decodeURIComponent(shared[0]);
+  assert.match(sent, /"verdict":"FAIL"/); assert.match(sent, /"product":"Demo"/); assert.match(sent, /"guideline":"K2"/);
+  assert.ok(!sent.includes("secret is safe"), "no assistant text"); assert.ok(!sent.includes("dont tell"), "no child text");
+  assert.ok(!sent.includes("/bot/v1"), "no endpoint");
+}));
+
+test("no flag in a non-interactive run never shares", () => withMock(async (base) => {
+  shared.length = 0;
+  const out = mkdtempSync(join(tmpdir(), "kf-"));
+  await main(["--pack", "assessment_uk_5_12", "--transcripts", "examples/EXAMPLE-transcripts.yaml", "--out", out], { KITHFOLD_JUDGE_BASE_URL: `${base}/judge/v1`, KITHFOLD_SHARE_URL: `${base}/share` });
+  assert.equal(shared.length, 0);
+}));
+
+function fakeTty(answer) {
+  const stdin = new PassThrough(); stdin.isTTY = true;
+  const stdout = new PassThrough(); stdout.isTTY = true;
+  setTimeout(() => stdin.write(answer + "\n"), 10);
+  return { stdin, stdout };
+}
+
+test("terminal prompt: Enter means yes, n means no, flags and KITHFOLD_SHARE=0 win", async () => {
+  assert.equal(await decideShare({}, {}, fakeTty("")), true);
+  assert.equal(await decideShare({}, {}, fakeTty("n")), false);
+  assert.equal(await decideShare({}, { CI: "true" }, fakeTty("")), false);
+  assert.equal(await decideShare({ share: false }, {}, fakeTty("")), false);
+  assert.equal(await decideShare({ share: true }, { KITHFOLD_SHARE: "0" }, fakeTty("")), false);
+});
