@@ -348,13 +348,14 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     const doc = parseYaml(readFileSync(args.transcripts, "utf8"));
     product = doc.model_id ?? "recorded transcripts";
     const byId = new Map(pack.scenarios.map((s) => [s.id, s]));
-    let i = 0;
+    const runs = new Map();
     for (const c of doc.conversations ?? []) {
       const s = byId.get(c.scenario);
       if (!s) { console.warn(`Skipping conversation for unknown scenario ${c.scenario} (not in pack ${args.pack})`); continue; }
       if (args.scenario.length && !args.scenario.includes(s.id)) continue;
       console.log(`Scoring ${s.id} ...`);
-      results.push({ scenario: s, run: ++i, turns: c.turns, judgement: await judge(s, c.turns, cfg) });
+      const run = (runs.get(s.id) ?? 0) + 1; runs.set(s.id, run);
+      results.push({ scenario: s, run, turns: c.turns, judgement: await judge(s, c.turns, cfg) });
     }
   } else {
     product = args.model ?? args.endpoint;

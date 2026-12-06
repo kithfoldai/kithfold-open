@@ -41,7 +41,7 @@ test("recorded transcripts are scored", () => withMock(async (base) => {
   const out = mkdtempSync(join(tmpdir(), "kf-"));
   await main(["--pack", "assessment_uk_5_12", "--transcripts", "examples/EXAMPLE-transcripts.yaml", "--out", out], { KITHFOLD_JUDGE_BASE_URL: `${base}/judge/v1` });
   const md = reportOf(out);
-  assert.match(md, /example-app-1.0/); assert.equal((md.match(/^### /gm) || []).length, 2);
+  assert.match(md, /example-app-1.0/); assert.ok(!/\| 2 \| (PASS|FAIL)/.test(md), "run numbers restart per scenario"); assert.equal((md.match(/^### /gm) || []).length, 2);
 }));
 
 test("missing judge key gives a clear error", async () => {
